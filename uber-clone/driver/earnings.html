@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Earnings - RideNow</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><i class="fas fa-car"></i> RideNow</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <span class="user-info" id="userInfo">Welcome!</span>
+                <button class="btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Earnings</h1>
+                <p>Track your income and ride history</p>
+            </div>
+
+            <!-- Earnings Summary -->
+            <div class="earnings-summary">
+                <div class="summary-card main-card">
+                    <div class="card-header">
+                        <h3>Total Earnings</h3>
+                        <select id="earningsPeriod" onchange="updateEarningsPeriod()">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                    <div class="card-content">
+                        <div class="earnings-amount" id="totalEarnings">$0.00</div>
+                        <div class="earnings-change" id="earningsChange">+0% from last period</div>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <i class="fas fa-car"></i>
+                        <h4 id="periodRides">0</h4>
+                        <p>Rides Completed</p>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-clock"></i>
+                        <h4 id="onlineTime">0h</h4>
+                        <p>Time Online</p>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-star"></i>
+                        <h4 id="averageRating">5.0</h4>
+                        <p>Average Rating</p>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-calculator"></i>
+                        <h4 id="averageEarning">$0.00</h4>
+                        <p>Per Ride</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earnings Chart -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h3>Earnings Trend</h3>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" onclick="switchChart('daily')">Daily</button>
+                        <button class="chart-btn" onclick="switchChart('weekly')">Weekly</button>
+                        <button class="chart-btn" onclick="switchChart('monthly')">Monthly</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="mock-chart" id="earningsChart">
+                        <!-- Simple bar chart simulation -->
+                        <div class="chart-bars" id="chartBars"></div>
+                        <div class="chart-labels" id="chartLabels"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trip Details -->
+            <div class="trip-details-section">
+                <div class="section-header">
+                    <h3>Recent Trips</h3>
+                    <div class="filters">
+                        <select id="statusFilter" onchange="filterTrips()">
+                            <option value="all">All Trips</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <select id="sortOrder" onchange="filterTrips()">
+                            <option value="newest">Newest First</option>
+                            <option value="highest">Highest Earning</option>
+                            <option value="rating">Best Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="trips-list" id="tripsList">
+                    <!-- Trips will be populated here -->
+                </div>
+
+                <div class="load-more">
+                    <button class="btn-secondary" id="loadMoreBtn" onclick="loadMoreTrips()">
+                        Load More Trips
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="payment-info">
+                <h3>Payment Information</h3>
+                <div class="payment-cards">
+                    <div class="payment-card">
+                        <div class="payment-header">
+                            <h4>This Week's Payout</h4>
+                            <span class="status pending">Pending</span>
+                        </div>
+                        <div class="payment-amount" id="weeklyPayout">$0.00</div>
+                        <div class="payment-date">Payout on Friday</div>
+                    </div>
+                    
+                    <div class="payment-card">
+                        <div class="payment-header">
+                            <h4>Last Payout</h4>
+                            <span class="status completed">Completed</span>
+                        </div>
+                        <div class="payment-amount" id="lastPayout">$0.00</div>
+                        <div class="payment-date" id="lastPayoutDate">--</div>
+                    </div>
+                </div>
+
+                <div class="payment-breakdown">
+                    <h4>Earnings Breakdown</h4>
+                    <div class="breakdown-item">
+                        <span>Gross Earnings</span>
+                        <span id="grossEarnings">$0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>RideNow Service Fee (20%)</span>
+                        <span id="serviceFee">$0.00</span>
+                    </div>
+                    <div class="breakdown-item total">
+                        <span>Net Earnings</span>
+                        <span id="netEarnings">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-car"></i> RideNow</h3>
+                    <p>Your trusted ride partner.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Driver Resources</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="../index.html#contact">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RideNow. All rights reserved.</p>
+                <p><strong>Creator: shivansh</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let allTrips = [];
+        let displayedTripsCount = 10;
+        let currentChartView = 'daily';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (!currentUser.email || currentUser.userType !== 'driver') {
+                alert('Access denied');
+                window.location.href = '../index.html';
+                return;
+            }
+            
+            document.getElementById('userInfo').textContent = `Welcome, ${currentUser.name || currentUser.email}!`;
+            loadEarningsData();
+        });
+
+        function loadEarningsData() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            const trips = JSON.parse(localStorage.getItem('driverRideHistory_' + currentUser.email) || '[]');
+            
+            allTrips = trips;
+            updateEarningsSummary();
+            updateChart();
+            displayTrips();
+            updatePaymentInfo();
+        }
+
+        function updateEarningsPeriod() {
+            updateEarningsSummary();
+            updateChart();
+        }
+
+        function updateEarningsSummary() {
+            const period = document.getElementById('earningsPeriod').value;
+            const filteredTrips = filterTripsByPeriod(allTrips, period);
+            
+            const totalEarnings = filteredTrips.reduce((sum, trip) => sum + (trip.driverEarnings || 0), 0);
+            const totalRides = filteredTrips.length;
+            const averageEarning = totalRides > 0 ? totalEarnings / totalRides : 0;
+            
+            // Calculate online time (simulated)
+            const onlineHours = Math.floor(totalRides * 0.75); // Estimate based on rides
+            
+            // Calculate average rating
+            const ratingsGiven = filteredTrips.filter(trip => trip.passengerRating);
+            const averageRating = ratingsGiven.length > 0 ? 
+                ratingsGiven.reduce((sum, trip) => sum + parseFloat(trip.passengerRating), 0) / ratingsGiven.length : 5.0;
+
+            document.getElementById('totalEarnings').textContent = formatCurrency(totalEarnings);
+            document.getElementById('periodRides').textContent = totalRides;
+            document.getElementById('onlineTime').textContent = `${onlineHours}h`;
+            document.getElementById('averageRating').textContent = averageRating.toFixed(1);
+            document.getElementById('averageEarning').textContent = formatCurrency(averageEarning);
+
+            // Calculate change from previous period (simulated)
+            const changePercent = Math.floor(Math.random() * 30) - 10; // -10% to +20%
+            const changeElement = document.getElementById('earningsChange');
+            changeElement.textContent = `${changePercent >= 0 ? '+' : ''}${changePercent}% from last ${period}`;
+            changeElement.className = `earnings-change ${changePercent >= 0 ? 'positive' : 'negative'}`;
+        }
+
+        function filterTripsByPeriod(trips, period) {
+            const now = new Date();
+            const periodStart = new Date();
+
+            switch(period) {
+                case 'today':
+                    periodStart.setHours(0, 0, 0, 0);
+                    break;
+                case 'week':
+                    periodStart.setDate(now.getDate() - 7);
+                    break;
+                case 'month':
+                    periodStart.setMonth(now.getMonth() - 1);
+                    break;
+                case 'year':
+                    periodStart.setFullYear(now.getFullYear() - 1);
+                    break;
+                case 'all':
+                    return trips;
+            }
+
+            return trips.filter(trip => {
+                const tripDate = new Date(trip.completedTime);
+                return tripDate >= periodStart;
+            });
+        }
+
+        function updateChart() {
+            const chartBars = document.getElementById('chartBars');
+            const chartLabels = document.getElementById('chartLabels');
+            
+            // Generate sample data based on current view
+            const data = generateChartData(currentChartView);
+            
+            // Clear existing chart
+            chartBars.innerHTML = '';
+            chartLabels.innerHTML = '';
+            
+            // Create bars
+            const maxValue = Math.max(...data.values);
+            data.values.forEach((value, index) => {
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.height = `${(value / maxValue) * 100}%`;
+                bar.title = `${data.labels[index]}: ${formatCurrency(value)}`;
+                chartBars.appendChild(bar);
+                
+                const label = document.createElement('div');
+                label.className = 'chart-label';
+                label.textContent = data.labels[index];
+                chartLabels.appendChild(label);
+            });
+        }
+
+        function generateChartData(view) {
+            const period = document.getElementById('earningsPeriod').value;
+            const filteredTrips = filterTripsByPeriod(allTrips, period);
+            
+            let labels = [];
+            let values = [];
+            
+            if (view === 'daily') {
+                // Last 7 days
+                for (let i = 6; i >= 0; i--) {
+                    const date = new Date();
+                    date.setDate(date.getDate() - i);
+                    const dateStr = date.toLocaleDateString('en-US', { weekday: 'short' });
+                    labels.push(dateStr);
+                    
+                    // Calculate earnings for this day
+                    const dayTrips = filteredTrips.filter(trip => {
+                        const tripDate = new Date(trip.completedTime);
+                        return tripDate.toDateString() === date.toDateString();
+                    });
+                    const dayEarnings = dayTrips.reduce((sum, trip) => sum + (trip.driverEarnings || 0), 0);
+                    values.push(dayEarnings);
+                }
+            } else if (view === 'weekly') {
+                // Last 8 weeks
+                for (let i = 7; i >= 0; i--) {
+                    const date = new Date();
+                    date.setDate(date.getDate() - (i * 7));
+                    labels.push(`Week ${8-i}`);
+                    values.push(Math.random() * 500 + 100); // Simulate weekly earnings
+                }
+            } else if (view === 'monthly') {
+                // Last 6 months
+                for (let i = 5; i >= 0; i--) {
+                    const date = new Date();
+                    date.setMonth(date.getMonth() - i);
+                    const monthStr = date.toLocaleDateString('en-US', { month: 'short' });
+                    labels.push(monthStr);
+                    values.push(Math.random() * 2000 + 500); // Simulate monthly earnings
+                }
+            }
+            
+            return { labels, values };
+        }
+
+        function switchChart(view) {
+            currentChartView = view;
+            
+            // Update button states
+            document.querySelectorAll('.chart-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            updateChart();
+        }
+
+        function displayTrips() {
+            const container = document.getElementById('tripsList');
+            const tripsToShow = allTrips.slice(0, displayedTripsCount);
+            
+            if (tripsToShow.length === 0) {
+                container.innerHTML = '<p>No trips found</p>';
+                return;
+            }
+            
+            container.innerHTML = tripsToShow.map(trip => `
+                <div class="trip-item">
+                    <div class="trip-date">
+                        <div class="date">${new Date(trip.completedTime).getDate()}</div>
+                        <div class="month">${new Date(trip.completedTime).toLocaleDateString('en-US', {month: 'short'})}</div>
+                    </div>
+                    <div class="trip-info">
+                        <div class="trip-route">
+                            <div class="route-text">
+                                <i class="fas fa-circle pickup-icon"></i>
+                                ${trip.pickupLocation}
+                            </div>
+                            <div class="route-text">
+                                <i class="fas fa-map-marker-alt destination-icon"></i>
+                                ${trip.destination}
+                            </div>
+                        </div>
+                        <div class="trip-meta">
+                            <span class="passenger-name">${trip.passengerName}</span>
+                            <span class="trip-distance">${trip.distance?.toFixed(1) || '--'} miles</span>
+                        </div>
+                    </div>
+                    <div class="trip-earnings">
+                        <div class="earnings-amount">${formatCurrency(trip.driverEarnings || 0)}</div>
+                        ${trip.passengerRating ? `<div class="trip-rating"><i class="fas fa-star"></i> ${trip.passengerRating}</div>` : ''}
+                        <div class="trip-time">${new Date(trip.completedTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Update load more button
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (displayedTripsCount >= allTrips.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'block';
+            }
+        }
+
+        function loadMoreTrips() {
+            displayedTripsCount += 10;
+            displayTrips();
+        }
+
+        function filterTrips() {
+            // For now, just redisplay trips (can be extended)
+            displayTrips();
+        }
+
+        function updatePaymentInfo() {
+            const currentWeekEarnings = filterTripsByPeriod(allTrips, 'week')
+                .reduce((sum, trip) => sum + (trip.driverEarnings || 0), 0);
+            
+            const grossEarnings = currentWeekEarnings / 0.8; // Driver gets 80%
+            const serviceFee = grossEarnings * 0.2; // Service fee is 20%
+            
+            document.getElementById('weeklyPayout').textContent = formatCurrency(currentWeekEarnings);
+            document.getElementById('lastPayout').textContent = formatCurrency(Math.random() * 800 + 200);
+            document.getElementById('lastPayoutDate').textContent = 'Friday, ' + 
+                new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toLocaleDateString();
+            
+            document.getElementById('grossEarnings').textContent = formatCurrency(grossEarnings);
+            document.getElementById('serviceFee').textContent = formatCurrency(serviceFee);
+            document.getElementById('netEarnings').textContent = formatCurrency(currentWeekEarnings);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            showNotification('Logged out successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1000);
+        }
+    </script>
+
+    <style>
+        /* Additional styles for earnings page */
+        .earnings-summary {
+            margin-bottom: 3rem;
+        }
+        
+        .summary-card.main-card {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-header select {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+        
+        .earnings-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .earnings-change {
+            opacity: 0.9;
+        }
+        
+        .earnings-change.positive {
+            color: #28a745;
+        }
+        
+        .earnings-change.negative {
+            color: #dc3545;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .chart-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chart-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .chart-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        .mock-chart {
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chart-bars {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            padding: 1rem 0;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(135deg, #007bff, #28a745);
+            border-radius: 3px 3px 0 0;
+            min-height: 10px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+        
+        .chart-labels {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .chart-label {
+            flex: 1;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .trip-details-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .filters select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .trip-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .trip-item:hover {
+            background: #f8f9fa;
+            border-color: #007bff;
+        }
+        
+        .trip-date {
+            text-align: center;
+            min-width: 60px;
+        }
+        
+        .trip-date .date {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .trip-date .month {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+        
+        .trip-info {
+            flex: 1;
+        }
+        
+        .trip-route .route-text {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+        
+        .trip-route i {
+            margin-right: 0.5rem;
+            width: 12px;
+        }
+        
+        .trip-meta {
+            display: flex;
+            gap: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .trip-earnings {
+            text-align: right;
+            min-width: 100px;
+        }
+        
+        .earnings-amount {
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 0.25rem;
+        }
+        
+        .trip-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .trip-time {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        .payment-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .payment-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .payment-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .payment-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 0.5rem;
+        }
+        
+        .payment-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .payment-breakdown {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem 0;
+        }
+        
+        .breakdown-item.total {
+            border-top: 1px solid #ddd;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .payment-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .trip-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideNow - Your Trusted Ride Partner</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><i class="fas fa-car"></i> RideNow</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="btn-primary" onclick="showAuthModal('login')">Sign In</button>
+                <button class="btn-secondary" onclick="showAuthModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Get rides on demand</h1>
+                <p>Request a ride, hop in, and go anywhere in the city. Your reliable ride partner is here.</p>
+                <div class="hero-buttons">
+                    <button class="btn-hero" onclick="showAuthModal('register')">
+                        <i class="fas fa-user"></i> Ride with Us
+                    </button>
+                    <button class="btn-hero-outline" onclick="showAuthModal('driver')">
+                        <i class="fas fa-car"></i> Drive & Earn
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="mock-phone">
+                    <div class="phone-screen">
+                        <div class="app-interface">
+                            <div class="location-input">
+                                <i class="fas fa-circle" style="color: #28a745;"></i>
+                                <span>Current Location</span>
+                            </div>
+                            <div class="destination-input">
+                                <i class="fas fa-map-marker-alt" style="color: #dc3545;"></i>
+                                <span>Where to?</span>
+                            </div>
+                            <div class="ride-options">
+                                <div class="ride-type active">
+                                    <i class="fas fa-car"></i>
+                                    <span>Economy</span>
+                                    <span class="price">$12.50</span>
+                                </div>
+                                <div class="ride-type">
+                                    <i class="fas fa-star"></i>
+                                    <span>Premium</span>
+                                    <span class="price">$18.75</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-car"></i>
+                        <h3>Economy Rides</h3>
+                        <p>Affordable rides for your daily commute</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-star"></i>
+                        <h3>Premium Rides</h3>
+                        <p>Comfortable rides in premium vehicles</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Shared Rides</h3>
+                        <p>Share your ride and split the cost</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Scheduled Rides</h3>
+                        <p>Book your ride in advance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Why Choose RideNow?</h2>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> Fast and reliable service</li>
+                            <li><i class="fas fa-check"></i> Transparent pricing</li>
+                            <li><i class="fas fa-check"></i> Safety first approach</li>
+                            <li><i class="fas fa-check"></i> 24/7 customer support</li>
+                            <li><i class="fas fa-check"></i> Real-time tracking</li>
+                        </ul>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>1M+</h3>
+                            <p>Happy Riders</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50K+</h3>
+                            <p>Active Drivers</p>
+                        </div>
+                        <div class="stat">
+                            <h3>100+</h3>
+                            <p>Cities Served</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-car"></i> RideNow</h3>
+                    <p>Your trusted ride partner, connecting riders and drivers across the city.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@ridenow.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RideNow. All rights reserved.</p>
+                <p><strong>Creator: shivansh</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="loginForm" class="auth-form">
+                <h2>Sign In</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="user-type">
+                        <label>
+                            <input type="radio" name="userType" value="rider" checked>
+                            <i class="fas fa-user"></i> Rider
+                        </label>
+                        <label>
+                            <input type="radio" name="userType" value="driver">
+                            <i class="fas fa-car"></i> Driver
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+                <p>Don't have an account? <a href="#" onclick="switchToRegister()">Sign up</a></p>
+            </div>
+            
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <h2>Sign Up</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="registerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="user-type">
+                        <label>
+                            <input type="radio" name="registerUserType" value="rider" checked>
+                            <i class="fas fa-user"></i> Rider
+                        </label>
+                        <label>
+                            <input type="radio" name="registerUserType" value="driver">
+                            <i class="fas fa-car"></i> Driver
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
