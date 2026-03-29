@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard - RideNow</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><i class="fas fa-car"></i> RideNow</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="earnings.html" class="nav-link">Earnings</a>
+                <span class="user-info" id="userInfo">Welcome!</span>
+                <button class="btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Driver Dashboard</h1>
+                <p>Manage your rides and track your earnings</p>
+            </div>
+
+            <!-- Driver Status Toggle -->
+            <div class="status-toggle">
+                <h3>Driver Status</h3>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="statusToggle" onchange="toggleDriverStatus()">
+                    <span class="toggle-slider"></span>
+                </label>
+                <div class="status-text">
+                    You are currently <span id="statusText" class="status-offline">OFFLINE</span>
+                </div>
+                <p>Go online to start receiving ride requests</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign earnings"></i>
+                    <h3 id="todayEarnings">$0.00</h3>
+                    <p>Today's Earnings</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-car rides"></i>
+                    <h3 id="todayRides">0</h3>
+                    <p>Rides Today</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star rating"></i>
+                    <h3 id="driverRating">5.0</h3>
+                    <p>Your Rating</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock hours"></i>
+                    <h3 id="onlineHours">0h</h3>
+                    <p>Hours Online</p>
+                </div>
+            </div>
+
+            <!-- Current Ride Request -->
+            <div id="rideRequest" class="ride-request" style="display: none;">
+                <div class="request-card">
+                    <div class="request-header">
+                        <h3>New Ride Request</h3>
+                        <div class="timer" id="requestTimer">30</div>
+                    </div>
+                    
+                    <div class="request-details">
+                        <div class="passenger-info">
+                            <div class="passenger-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="passenger-details">
+                                <h4 id="passengerName">Passenger Name</h4>
+                                <div class="passenger-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span id="passengerRating">5.0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-info">
+                            <div class="trip-route">
+                                <div class="route-point">
+                                    <i class="fas fa-circle pickup-icon"></i>
+                                    <span id="requestPickup">Pickup Location</span>
+                                </div>
+                                <div class="route-point">
+                                    <i class="fas fa-map-marker-alt destination-icon"></i>
+                                    <span id="requestDestination">Destination</span>
+                                </div>
+                            </div>
+                            <div class="trip-details">
+                                <div class="detail-item">
+                                    <span>Distance:</span>
+                                    <span id="requestDistance">-- miles</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span>Estimated Fare:</span>
+                                    <span id="requestFare" class="fare-amount">$--</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span>ETA to Pickup:</span>
+                                    <span id="pickupDistance">-- mins</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="request-actions">
+                        <button class="btn-accept" onclick="acceptRide()">
+                            <i class="fas fa-check"></i> Accept
+                        </button>
+                        <button class="btn-decline" onclick="declineRide()">
+                            <i class="fas fa-times"></i> Decline
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Ride -->
+            <div id="activeRide" class="active-ride" style="display: none;">
+                <div class="ride-card">
+                    <div class="ride-header">
+                        <h3 id="rideStatusTitle">En Route to Pickup</h3>
+                        <div class="ride-actions">
+                            <button class="btn-contact" onclick="contactPassenger()">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                            <button class="btn-contact" onclick="messagePassenger()">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="passenger-card">
+                        <div class="passenger-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="passenger-info">
+                            <h4 id="activePassengerName">Passenger Name</h4>
+                            <div class="passenger-rating">
+                                <i class="fas fa-star"></i>
+                                <span id="activePassengerRating">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-info">
+                        <div class="nav-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong id="currentDestination">Pickup Location</strong>
+                                <p id="currentAddress">Address will be shown here</p>
+                            </div>
+                        </div>
+                        <div class="eta-display">
+                            <span class="eta-time" id="currentETA">-- mins</span>
+                            <span class="eta-label">ETA</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ride-progress">
+                        <div class="progress-steps">
+                            <div class="step active">En Route</div>
+                            <div class="step">Arrived</div>
+                            <div class="step">Passenger Pickup</div>
+                            <div class="step">Trip Started</div>
+                            <div class="step">Complete</div>
+                        </div>
+                    </div>
+                    
+                    <div class="ride-action">
+                        <button class="btn-primary" id="rideActionBtn" onclick="handleRideAction()">
+                            Arrived at Pickup
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Rides -->
+            <div class="recent-rides">
+                <h3>Recent Rides</h3>
+                <div class="rides-list" id="recentRides">
+                    <!-- Recent rides will be populated here -->
+                </div>
+                <a href="earnings.html" class="view-all-link">View Detailed Earnings</a>
+            </div>
+
+            <!-- Driver Tips -->
+            <div class="driver-tips">
+                <h3>Driver Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-star"></i>
+                        <h4>Maintain High Rating</h4>
+                        <p>Provide excellent service to maintain a 5-star rating</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Peak Hours</h4>
+                        <p>Drive during rush hours for higher earnings</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-map"></i>
+                        <h4>Know Your Area</h4>
+                        <p>Familiarize yourself with popular destinations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-car"></i> RideNow</h3>
+                    <p>Your trusted ride partner.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Driver Resources</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="earnings.html">Earnings</a></li>
+                        <li><a href="../index.html#contact">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RideNow. All rights reserved.</p>
+                <p><strong>Creator: shivansh</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/driver.js"></script>
+    <script>
+        // Check if user is logged in and is a driver
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (!currentUser.email) {
+                alert('Please login to access the dashboard');
+                window.location.href = '../index.html';
+                return;
+            }
+            
+            if (currentUser.userType !== 'driver') {
+                alert('Access denied. This is a driver dashboard.');
+                window.location.href = '../index.html';
+                return;
+            }
+            
+            document.getElementById('userInfo').textContent = `Welcome, ${currentUser.name || currentUser.email}!`;
+        });
+    </script>
+</body>
+</html>

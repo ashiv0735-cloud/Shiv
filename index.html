@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College E-Library - Digital Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-book-open"></i>
+                    <span>College E-Library</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#question-papers" class="nav-link">Question Papers</a></li>
+                    <li><a href="#ebooks" class="nav-link">E-Books</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to College E-Library</h1>
+                <p class="hero-subtitle">Your Digital Gateway to Academic Excellence</p>
+                <p class="hero-description">
+                    Access thousands of previous year question papers, e-books, and academic resources 
+                    to enhance your learning journey. Everything you need for academic success in one place.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Question Papers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">E-Books</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Subjects</span>
+                    </div>
+                </div>
+                <div class="hero-search">
+                    <input type="text" id="globalSearch" placeholder="Search for question papers, books, subjects...">
+                    <button type="button" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Question Papers Section -->
+    <section id="question-papers" class="section question-papers">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Previous Year Question Papers</h2>
+                <p class="section-subtitle">Prepare for your exams with our extensive collection of previous year papers</p>
+            </div>
+            
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterQuestionPapers('all')">All</button>
+                <button class="filter-btn" onclick="filterQuestionPapers('engineering')">Engineering</button>
+                <button class="filter-btn" onclick="filterQuestionPapers('science')">Science</button>
+                <button class="filter-btn" onclick="filterQuestionPapers('commerce')">Commerce</button>
+                <button class="filter-btn" onclick="filterQuestionPapers('arts')">Arts</button>
+            </div>
+
+            <div class="papers-grid" id="papersGrid">
+                <!-- Engineering Papers -->
+                <div class="paper-card" data-category="engineering">
+                    <div class="paper-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Data Structures & Algorithms</h3>
+                    <p class="paper-details">Computer Science • 2023</p>
+                    <p class="paper-description">Complete question paper with solutions covering all DSA topics</p>
+                    <div class="paper-actions">
+                        <button class="btn-primary" onclick="downloadPaper('dsa-2023')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn-secondary" onclick="viewPaper('dsa-2023')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+                </div>
+
+                <div class="paper-card" data-category="engineering">
+                    <div class="paper-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Digital Electronics</h3>
+                    <p class="paper-details">Electronics • 2023</p>
+                    <p class="paper-description">Comprehensive questions on logic gates and circuits</p>
+                    <div class="paper-actions">
+                        <button class="btn-primary" onclick="downloadPaper('de-2023')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn-secondary" onclick="viewPaper('de-2023')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+                </div>
+
+                <div class="paper-card" data-category="engineering">
+                    <div class="paper-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Engineering Mathematics</h3>
+                    <p class="paper-details">Mathematics • 2023</p>
+                    <p class="paper-description">Advanced calculus and linear algebra problems</p>
+                    <div class="paper-actions">
+                        <button class="btn-primary" onclick="downloadPaper('math-2023')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn-secondary" onclick="viewPaper('math-2023')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Science Papers -->
+                <div class="paper-card" data-category="science">
+                    <div class="paper-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Organic Chemistry</h3>
+                    <p class="paper-details">Chemistry • 2023</p>
+                    <p class="paper-description">Comprehensive organic reactions and mechanisms</p>
+                    <div class="paper-actions">
+                        <button class="btn-primary" onclick="downloadPaper('organic-2023')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn-secondary" onclick="viewPaper('organic-2023')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+                </div>
+
+                <div class="paper-card" data-category="science">
+                    <div class="paper-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3>Molecular Biology</h3>
+                    <p class="paper-details">Biology • 2023</p>
+                    <p class="paper-description">DNA, RNA and protein synthesis mechanisms</p>
+                    <div class="paper-actions">
+                        <button class="btn-primary" onclick="downloadPaper('molbio-2023')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn-secondary" onclick="viewPaper('molbio-2023')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Commerce Papers -->
+                <div class="paper-card" data-category="commerce">
+                    <div class="paper-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Financial Accounting</h3>
+                    <p class="paper-details">Accounting • 2023</p>
+                    <p class="paper-description">Advanced accounting principles and practices</p>
+                    <div class="paper-actions">
+                        <button class="btn-primary" onclick="downloadPaper('accounting-2023')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn-secondary" onclick="viewPaper('accounting-2023')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Arts Papers -->
+                <div class="paper-card" data-category="arts">
+                    <div class="paper-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Modern History</h3>
+                    <p class="paper-details">History • 2023</p>
+                    <p class="paper-description">World wars and independence movements</p>
+                    <div class="paper-actions">
+                        <button class="btn-primary" onclick="downloadPaper('history-2023')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn-secondary" onclick="viewPaper('history-2023')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-Books Section -->
+    <section id="ebooks" class="section ebooks">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Digital E-Books Collection</h2>
+                <p class="section-subtitle">Expand your knowledge with our curated collection of academic e-books</p>
+            </div>
+            
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterEbooks('all')">All</button>
+                <button class="filter-btn" onclick="filterEbooks('textbooks')">Textbooks</button>
+                <button class="filter-btn" onclick="filterEbooks('reference')">Reference</button>
+                <button class="filter-btn" onclick="filterEbooks('research')">Research</button>
+                <button class="filter-btn" onclick="filterEbooks('programming')">Programming</button>
+            </div>
+
+            <div class="books-grid" id="booksGrid">
+                <!-- Programming Books -->
+                <div class="book-card" data-category="programming textbooks">
+                    <div class="book-cover">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Introduction to Algorithms</h3>
+                        <p class="book-author">Thomas H. Cormen</p>
+                        <p class="book-description">Comprehensive guide to algorithms and data structures</p>
+                        <div class="book-meta">
+                            <span class="book-pages"><i class="fas fa-file-alt"></i> 1312 pages</span>
+                            <span class="book-rating"><i class="fas fa-star"></i> 4.8/5</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-primary" onclick="downloadBook('algorithms')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn-secondary" onclick="readOnline('algorithms')">
+                                <i class="fas fa-book-reader"></i> Read Online
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-card" data-category="programming textbooks">
+                    <div class="book-cover">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Python Programming</h3>
+                        <p class="book-author">Mark Lutz</p>
+                        <p class="book-description">Complete guide to Python programming language</p>
+                        <div class="book-meta">
+                            <span class="book-pages"><i class="fas fa-file-alt"></i> 1648 pages</span>
+                            <span class="book-rating"><i class="fas fa-star"></i> 4.6/5</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-primary" onclick="downloadBook('python')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn-secondary" onclick="readOnline('python')">
+                                <i class="fas fa-book-reader"></i> Read Online
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Textbooks -->
+                <div class="book-card" data-category="textbooks">
+                    <div class="book-cover">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>General Chemistry</h3>
+                        <p class="book-author">Petrucci, Harwood</p>
+                        <p class="book-description">Principles and modern applications of chemistry</p>
+                        <div class="book-meta">
+                            <span class="book-pages"><i class="fas fa-file-alt"></i> 1200 pages</span>
+                            <span class="book-rating"><i class="fas fa-star"></i> 4.5/5</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-primary" onclick="downloadBook('chemistry')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn-secondary" onclick="readOnline('chemistry')">
+                                <i class="fas fa-book-reader"></i> Read Online
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference Books -->
+                <div class="book-card" data-category="reference">
+                    <div class="book-cover">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Mathematical Handbook</h3>
+                        <p class="book-author">Abramowitz & Stegun</p>
+                        <p class="book-description">Complete mathematical formulas and functions</p>
+                        <div class="book-meta">
+                            <span class="book-pages"><i class="fas fa-file-alt"></i> 1046 pages</span>
+                            <span class="book-rating"><i class="fas fa-star"></i> 4.9/5</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-primary" onclick="downloadBook('mathhandbook')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn-secondary" onclick="readOnline('mathhandbook')">
+                                <i class="fas fa-book-reader"></i> Read Online
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research Books -->
+                <div class="book-card" data-category="research">
+                    <div class="book-cover">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Research Methodology</h3>
+                        <p class="book-author">C.R. Kothari</p>
+                        <p class="book-description">Methods and techniques for research</p>
+                        <div class="book-meta">
+                            <span class="book-pages"><i class="fas fa-file-alt"></i> 418 pages</span>
+                            <span class="book-rating"><i class="fas fa-star"></i> 4.4/5</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-primary" onclick="downloadBook('research')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn-secondary" onclick="readOnline('research')">
+                                <i class="fas fa-book-reader"></i> Read Online
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-card" data-category="textbooks">
+                    <div class="book-cover">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Business Law</h3>
+                        <p class="book-author">Henry R. Cheeseman</p>
+                        <p class="book-description">Legal environment of business transactions</p>
+                        <div class="book-meta">
+                            <span class="book-pages"><i class="fas fa-file-alt"></i> 896 pages</span>
+                            <span class="book-rating"><i class="fas fa-star"></i> 4.3/5</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-primary" onclick="downloadBook('businesslaw')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn-secondary" onclick="readOnline('businesslaw')">
+                                <i class="fas fa-book-reader"></i> Read Online
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">About Our E-Library</h2>
+                <p class="about-description">
+                    Our college e-library is a comprehensive digital platform designed to support students 
+                    in their academic journey. We provide access to thousands of previous year question papers 
+                    and e-books across various disciplines to help students excel in their studies.
+                </p>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-cloud-download-alt"></i>
+                        <h3>Easy Downloads</h3>
+                        <p>Download resources instantly with just one click</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-search"></i>
+                        <h3>Smart Search</h3>
+                        <p>Find exactly what you need with our advanced search</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobile Friendly</h3>
+                        <p>Access your resources anywhere, anytime</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-sync"></i>
+                        <h3>Regular Updates</h3>
+                        <p>Fresh content added regularly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-book-open"></i>
+                        <span>College E-Library</span>
+                    </div>
+                    <p>Your gateway to academic excellence through digital resources.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#question-papers">Question Papers</a></li>
+                        <li><a href="#ebooks">E-Books</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Engineering</a></li>
+                        <li><a href="#">Science</a></li>
+                        <li><a href="#">Commerce</a></li>
+                        <li><a href="#">Arts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Download Guide</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 College E-Library. All rights reserved.</p>
+                <p class="creator">Created by <strong>Shivansh</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Preview -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Document Preview</h2>
+            <div id="modalBody">
+                <p>Document preview would appear here in a real implementation.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

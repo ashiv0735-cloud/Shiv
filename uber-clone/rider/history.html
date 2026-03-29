@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip History - RideNow</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><i class="fas fa-car"></i> RideNow</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <span class="user-info" id="userInfo">Welcome!</span>
+                <button class="btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Trip History</h1>
+                <p>View all your past rides and expenses</p>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="history-stats">
+                <div class="stat-card">
+                    <i class="fas fa-car"></i>
+                    <h3 id="totalRides">0</h3>
+                    <p>Total Rides</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3 id="totalSpent">$0.00</h3>
+                    <p>Total Spent</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-road"></i>
+                    <h3 id="totalDistance">0 mi</h3>
+                    <p>Total Distance</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3 id="averageRating">5.0</h3>
+                    <p>Average Rating Given</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="history-filters">
+                <div class="filter-group">
+                    <label for="dateFilter">Date Range:</label>
+                    <select id="dateFilter" onchange="filterRides()">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter" onchange="filterRides()">
+                        <option value="all">All Rides</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortOrder">Sort By:</label>
+                    <select id="sortOrder" onchange="filterRides()">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="highest">Highest Fare</option>
+                        <option value="lowest">Lowest Fare</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Rides List -->
+            <div class="rides-history">
+                <div id="ridesList" class="rides-list">
+                    <!-- Rides will be populated here -->
+                </div>
+                <div id="noRides" class="no-rides" style="display: none;">
+                    <i class="fas fa-car"></i>
+                    <h3>No rides found</h3>
+                    <p>You haven't taken any rides yet. <a href="dashboard.html">Book your first ride!</a></p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination" style="display: none;">
+                <button class="btn-secondary" id="prevBtn" onclick="changePage(-1)">Previous</button>
+                <span id="pageInfo">Page 1 of 1</span>
+                <button class="btn-secondary" id="nextBtn" onclick="changePage(1)">Next</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Ride Details Modal -->
+    <div id="rideDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRideDetails()">&times;</span>
+            <div class="ride-details-content">
+                <div class="ride-details-header">
+                    <h2>Ride Details</h2>
+                    <div class="ride-status" id="rideDetailsStatus">Completed</div>
+                </div>
+                
+                <div class="ride-route-details">
+                    <div class="route-point">
+                        <i class="fas fa-circle pickup-icon"></i>
+                        <div>
+                            <strong>Pickup</strong>
+                            <p id="detailsPickup">--</p>
+                        </div>
+                    </div>
+                    <div class="route-line-vertical"></div>
+                    <div class="route-point">
+                        <i class="fas fa-map-marker-alt destination-icon"></i>
+                        <div>
+                            <strong>Destination</strong>
+                            <p id="detailsDestination">--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ride-details-info">
+                    <div class="info-section">
+                        <h4>Trip Information</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span>Date:</span>
+                                <span id="detailsDate">--</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Ride Type:</span>
+                                <span id="detailsRideType">--</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Distance:</span>
+                                <span id="detailsDistance">--</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Duration:</span>
+                                <span id="detailsDuration">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>Driver Information</h4>
+                        <div class="driver-details-card">
+                            <div class="driver-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="driver-info">
+                                <h5 id="detailsDriverName">--</h5>
+                                <div class="driver-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span id="detailsDriverRating">--</span>
+                                </div>
+                                <p id="detailsDriverVehicle">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>Fare Breakdown</h4>
+                        <div class="fare-breakdown">
+                            <div class="fare-item">
+                                <span>Base Fare:</span>
+                                <span id="detailsBaseFare">$0.00</span>
+                            </div>
+                            <div class="fare-item">
+                                <span>Distance:</span>
+                                <span id="detailsDistanceFare">$0.00</span>
+                            </div>
+                            <div class="fare-item">
+                                <span>Time:</span>
+                                <span id="detailsTimeFare">$0.00</span>
+                            </div>
+                            <div class="fare-item total">
+                                <span>Total:</span>
+                                <span id="detailsTotalFare">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section" id="ratingSection">
+                        <h4>Your Rating</h4>
+                        <div class="rating-display">
+                            <div class="stars" id="detailsRating">
+                                <!-- Stars will be populated -->
+                            </div>
+                            <p id="detailsComment">--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-car"></i> RideNow</h3>
+                    <p>Your trusted ride partner.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="../index.html#contact">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RideNow. All rights reserved.</p>
+                <p><strong>Creator: shivansh</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/geolocation.js"></script>
+    <script>
+        let allRides = [];
+        let filteredRides = [];
+        let currentPage = 1;
+        const ridesPerPage = 10;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (!currentUser.email || currentUser.userType !== 'rider') {
+                alert('Access denied');
+                window.location.href = '../index.html';
+                return;
+            }
+            
+            document.getElementById('userInfo').textContent = `Welcome, ${currentUser.name || currentUser.email}!`;
+            loadRideHistory();
+        });
+
+        function loadRideHistory() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            const rides = JSON.parse(localStorage.getItem('rideHistory_' + currentUser.email) || '[]');
+            
+            allRides = rides;
+            filteredRides = [...rides];
+            
+            updateStats();
+            displayRides();
+        }
+
+        function updateStats() {
+            const totalRides = allRides.length;
+            const totalSpent = allRides.reduce((sum, ride) => sum + (ride.finalFare || ride.fareEstimate || 0), 0);
+            const totalDistance = allRides.reduce((sum, ride) => sum + (ride.distance || 0), 0);
+            const ratingsGiven = allRides.filter(ride => ride.rating).map(ride => ride.rating);
+            const averageRating = ratingsGiven.length > 0 ? 
+                (ratingsGiven.reduce((sum, rating) => sum + rating, 0) / ratingsGiven.length) : 5.0;
+
+            document.getElementById('totalRides').textContent = totalRides;
+            document.getElementById('totalSpent').textContent = formatCurrency(totalSpent);
+            document.getElementById('totalDistance').textContent = `${totalDistance.toFixed(1)} mi`;
+            document.getElementById('averageRating').textContent = averageRating.toFixed(1);
+        }
+
+        function filterRides() {
+            const dateFilter = document.getElementById('dateFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const sortOrder = document.getElementById('sortOrder').value;
+
+            filteredRides = [...allRides];
+
+            // Date filter
+            if (dateFilter !== 'all') {
+                const now = new Date();
+                const filterDate = new Date();
+
+                switch(dateFilter) {
+                    case 'today':
+                        filterDate.setHours(0, 0, 0, 0);
+                        break;
+                    case 'week':
+                        filterDate.setDate(now.getDate() - 7);
+                        break;
+                    case 'month':
+                        filterDate.setMonth(now.getMonth() - 1);
+                        break;
+                    case 'year':
+                        filterDate.setFullYear(now.getFullYear() - 1);
+                        break;
+                }
+
+                filteredRides = filteredRides.filter(ride => {
+                    const rideDate = new Date(ride.completedTime || ride.requestTime);
+                    return rideDate >= filterDate;
+                });
+            }
+
+            // Status filter
+            if (statusFilter !== 'all') {
+                filteredRides = filteredRides.filter(ride => ride.status === statusFilter);
+            }
+
+            // Sort
+            switch(sortOrder) {
+                case 'newest':
+                    filteredRides.sort((a, b) => new Date(b.completedTime || b.requestTime) - new Date(a.completedTime || a.requestTime));
+                    break;
+                case 'oldest':
+                    filteredRides.sort((a, b) => new Date(a.completedTime || a.requestTime) - new Date(b.completedTime || b.requestTime));
+                    break;
+                case 'highest':
+                    filteredRides.sort((a, b) => (b.finalFare || b.fareEstimate) - (a.finalFare || a.fareEstimate));
+                    break;
+                case 'lowest':
+                    filteredRides.sort((a, b) => (a.finalFare || a.fareEstimate) - (b.finalFare || b.fareEstimate));
+                    break;
+            }
+
+            currentPage = 1;
+            displayRides();
+        }
+
+        function displayRides() {
+            const container = document.getElementById('ridesList');
+            const noRides = document.getElementById('noRides');
+
+            if (filteredRides.length === 0) {
+                container.style.display = 'none';
+                noRides.style.display = 'block';
+                document.getElementById('pagination').style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'block';
+            noRides.style.display = 'none';
+
+            const startIndex = (currentPage - 1) * ridesPerPage;
+            const endIndex = startIndex + ridesPerPage;
+            const ridesToShow = filteredRides.slice(startIndex, endIndex);
+
+            container.innerHTML = ridesToShow.map(ride => `
+                <div class="ride-history-item" onclick="showRideDetails('${ride.id}')">
+                    <div class="ride-date">
+                        <div class="date">${new Date(ride.completedTime || ride.requestTime).getDate()}</div>
+                        <div class="month">${new Date(ride.completedTime || ride.requestTime).toLocaleDateString('en-US', {month: 'short'})}</div>
+                    </div>
+                    <div class="ride-info">
+                        <div class="ride-route">
+                            <div class="route-text">
+                                <i class="fas fa-circle pickup-icon"></i>
+                                ${ride.pickupLocation}
+                            </div>
+                            <div class="route-text">
+                                <i class="fas fa-map-marker-alt destination-icon"></i>
+                                ${ride.destination}
+                            </div>
+                        </div>
+                        <div class="ride-meta">
+                            <span class="ride-type">${getRideTypeName(ride.rideType)}</span>
+                            <span class="ride-distance">${ride.distance?.toFixed(1) || '--'} miles</span>
+                        </div>
+                    </div>
+                    <div class="ride-status">
+                        <div class="status-badge ${ride.status}">${ride.status}</div>
+                        <div class="ride-fare">${formatCurrency(ride.finalFare || ride.fareEstimate)}</div>
+                        ${ride.rating ? `<div class="ride-rating"><i class="fas fa-star"></i> ${ride.rating}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredRides.length / ridesPerPage);
+            const pagination = document.getElementById('pagination');
+
+            if (totalPages <= 1) {
+                pagination.style.display = 'none';
+                return;
+            }
+
+            pagination.style.display = 'flex';
+            document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+        }
+
+        function changePage(direction) {
+            const totalPages = Math.ceil(filteredRides.length / ridesPerPage);
+            const newPage = currentPage + direction;
+
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                displayRides();
+            }
+        }
+
+        function showRideDetails(rideId) {
+            const ride = allRides.find(r => r.id === rideId);
+            if (!ride) return;
+
+            // Populate modal with ride details
+            document.getElementById('rideDetailsStatus').textContent = ride.status;
+            document.getElementById('rideDetailsStatus').className = `ride-status ${ride.status}`;
+            document.getElementById('detailsPickup').textContent = ride.pickupLocation;
+            document.getElementById('detailsDestination').textContent = ride.destination;
+            document.getElementById('detailsDate').textContent = formatDateTime(ride.completedTime || ride.requestTime);
+            document.getElementById('detailsRideType').textContent = getRideTypeName(ride.rideType);
+            document.getElementById('detailsDistance').textContent = `${ride.distance?.toFixed(1) || '--'} miles`;
+            document.getElementById('detailsDuration').textContent = `${ride.estimatedDuration || '--'} mins`;
+
+            // Driver info
+            if (ride.driver) {
+                document.getElementById('detailsDriverName').textContent = ride.driver.name;
+                document.getElementById('detailsDriverRating').textContent = ride.driver.rating;
+                document.getElementById('detailsDriverVehicle').textContent = `${ride.driver.carYear} ${ride.driver.carModel}`;
+            }
+
+            // Fare breakdown
+            const fareBreakdown = calculateFareBreakdown(ride);
+            document.getElementById('detailsBaseFare').textContent = formatCurrency(fareBreakdown.base);
+            document.getElementById('detailsDistanceFare').textContent = formatCurrency(fareBreakdown.distance);
+            document.getElementById('detailsTimeFare').textContent = formatCurrency(fareBreakdown.time);
+            document.getElementById('detailsTotalFare').textContent = formatCurrency(ride.finalFare || ride.fareEstimate);
+
+            // Rating
+            if (ride.rating) {
+                const starsHtml = Array.from({length: 5}, (_, i) => 
+                    `<i class="fas fa-star ${i < ride.rating ? 'active' : ''}"></i>`
+                ).join('');
+                document.getElementById('detailsRating').innerHTML = starsHtml;
+                document.getElementById('detailsComment').textContent = ride.comment || 'No comment';
+            } else {
+                document.getElementById('ratingSection').style.display = 'none';
+            }
+
+            document.getElementById('rideDetailsModal').style.display = 'block';
+        }
+
+        function closeRideDetails() {
+            document.getElementById('rideDetailsModal').style.display = 'none';
+        }
+
+        function getRideTypeName(rideTypeId) {
+            const rideTypes = JSON.parse(localStorage.getItem('rideTypes') || '[]');
+            const rideType = rideTypes.find(type => type.id === rideTypeId);
+            return rideType ? rideType.name : 'Economy';
+        }
+
+        function calculateFareBreakdown(ride) {
+            const rideTypes = JSON.parse(localStorage.getItem('rideTypes') || '[]');
+            const rideType = rideTypes.find(type => type.id === ride.rideType) || rideTypes[0];
+            
+            if (!rideType) {
+                return { base: 0, distance: 0, time: 0 };
+            }
+
+            const distance = ride.distance || 0;
+            const duration = ride.estimatedDuration || 0;
+
+            return {
+                base: rideType.baseRate || 0,
+                distance: distance * (rideType.perMileRate || 0),
+                time: duration * (rideType.perMinuteRate || 0)
+            };
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            showNotification('Logged out successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('rideDetailsModal');
+            if (event.target === modal) {
+                closeRideDetails();
+            }
+        }
+    </script>
+</body>
+</html>
